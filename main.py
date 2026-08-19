@@ -1,14 +1,40 @@
-from fastapi import FastAPI 
+from logic import calcular_raizes, calcular_delta, calcular_vertice
 
-app = FastAPI()
 
-vendas = {
-    1:{"item":"lata","preco_unitario": 4,"quantidade": 5},
-    2:{"item":"garrafa 2L","preco_unitario": 15,"quantidade": 5},
-    3:{"item":"garrafa 750ml","preco_unitario": 10,"quantidade": 5},
-    4:{"item":"lata mini","preco_unitario": 2,"quantidade": 5},
-}
+def obter_coeficiente(nome: str) -> float:
+    while True:
+        try:
+            return float(input(f"Digite o valor de {nome}: "))
+        except ValueError:
+            print("Entrada inválida. Digite um número válido.")
 
-@app.get("/")
-def home():
-    return "Hello World!"
+
+def main():
+    print("=== Calculadora de Equação do 2º Grau ===")
+
+    a = obter_coeficiente("a")
+    
+    if a == 0:
+        print("O coeficiente 'a' não pode ser zero.")
+        return
+
+    b = obter_coeficiente("b")
+    c = obter_coeficiente("c")
+
+    delta = calcular_delta(a, b, c)
+    print(f"\nDelta: {delta}")
+
+    raizes = calcular_raizes(a, b, c)
+
+    if raizes is None:
+        print("A equação não possui raízes reais.")
+    else:
+        x1, x2 = raizes
+        print(f"Raízes: {x1:.2f} e {x2:.2f}")
+
+    vertice = calcular_vertice(a, b)
+    print(f"Vértice (x): {vertice:.2f}")
+
+
+if __name__ == "__main__":
+    main()
