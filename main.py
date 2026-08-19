@@ -1,3 +1,5 @@
+import requests
+
 from logic import calcular_raizes, calcular_delta, calcular_vertice
 
 
